@@ -76,3 +76,32 @@ A version-specific citation and DOI will be added after a public release is arch
 - Shailendra Yadav — Department of Chemistry, AKS University, Satna, Madhya Pradesh, India.
 
 Author roles and final author metadata will be confirmed based on actual contributions and approval by all authors.
+
+
+## Running the analyses
+
+Create an environment and install dependencies:
+
+```bash
+python -m venv .venv
+# Activate the environment, then:
+pip install -r requirements.txt
+```
+
+Run the BNNT source-data descriptive analysis:
+
+```bash
+python src/bnnt_descriptive_analysis.py
+```
+
+Run the separate forward-osmosis benchmark (requires internet access to retrieve the cited source CSV):
+
+```bash
+python src/fo_benchmark.py
+```
+
+The FO script writes a missingness/schema audit and grouped cross-validation metrics to `results/metrics/`. It groups by the source study's `Reference ID` to reduce optimistic performance caused by mixing records from the same reference across folds. Treat these results as an external FO benchmark, not as BNNT membrane predictions.
+
+## Interpretation caution
+
+The BNNT dataset has only four filler loadings in the core salt/permeance table and repeated measurements at those loadings. The current BNNT script therefore performs descriptive summaries and plots only; it intentionally does not train a machine-learning model on this small table. The FO benchmark is a distinct process and material domain. Its results cannot establish predictive performance for BNNT nanofiltration membranes.
