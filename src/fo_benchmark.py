@@ -138,3 +138,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Reproducibility workflow trigger: source benchmark script revision.
