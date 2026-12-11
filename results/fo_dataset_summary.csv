@@ -1,0 +1,9 @@
+metric,value
+nonempty_data_rows,641
+nonempty_named_columns,27
+unique_reference_groups,18
+unique_membrane_descriptions,25
+unique_micropollutants,102
+water_flux_observed,467
+reverse_salt_flux_observed,311
+removal_rate_observed,637
