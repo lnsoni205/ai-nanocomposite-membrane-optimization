@@ -1,0 +1,28 @@
+column,dtype,missing_n,missing_pct,unique_n
+Micro Pollutant,str,0,0.0,103
+MP Category,str,5,0.78,19
+Initial Concentration of MP (mg/L),float64,0,0.0,52
+Compound MW (g/mol),float64,0,0.0,137
+Compound Charge,int64,0,0.0,3
+Log D (pH=6.5-7),float64,0,0.0,120
+Log Kow,float64,6,0.94,113
+pKa,float64,16,2.5,99
+Stokes Radius/Compound size ,float64,409,63.81,47
+Initial FS pH,float64,45,7.02,14
+Type of MB,str,0,0.0,17
+FO membrane description,str,114,17.78,25
+MB Contact Angle (°),float64,76,11.86,26
+MB Zeta Potential,float64,121,18.88,30
+Draw Solution,str,0,0.0,6
+DS MW (g mol-1),float64,0,0.0,7
+DS Concentration (M),float64,0,0.0,8
+Operating Time (h),float64,90,14.04,27
+Cross Flow Velocity (cm/s),float64,48,7.49,12
+"Water Flux, Jw (LMH)",float64,174,27.15,90
+"Reverse Salt Flux, Js (gMH)",float64,330,51.48,37
+Temperature (⁰C),float64,87,13.57,9
+Removal Rate (%),float64,5,0.78,407
+Reference,str,13,2.03,16
+Reference ID,int64,0,0.0,18
+Additional references,str,634,98.91,4
+ID number,int64,0,0.0,620
