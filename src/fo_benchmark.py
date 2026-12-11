@@ -53,7 +53,7 @@ def build_preprocessor(frame: pd.DataFrame, target: str):
             ("impute", SimpleImputer(strategy="most_frequent")),
             ("encode", OneHotEncoder(handle_unknown="ignore")),
         ]), categorical))
-    return ColumnTransformer(transformers), features
+    return ColumnTransformer(transformers, sparse_threshold=0), features
 
 
 def evaluate_target(frame: pd.DataFrame, target: str) -> pd.DataFrame:
