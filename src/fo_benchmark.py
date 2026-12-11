@@ -10,7 +10,6 @@ from __future__ import annotations
 from pathlib import Path
 import io
 import requests
-import numpy as np
 import pandas as pd
 
 from sklearn.compose import ColumnTransformer
@@ -19,9 +18,8 @@ from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.dummy import DummyRegressor
 from sklearn.linear_model import Ridge
-from sklearn.ensemble import RandomForestRegressor, HistGradientBoostingRegressor
+from sklearn.ensemble import RandomForestRegressor, ExtraTreesRegressor
 from sklearn.model_selection import GroupKFold, cross_validate
-from sklearn.metrics import make_scorer, mean_absolute_error, mean_squared_error, r2_score
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results" / "metrics"
@@ -80,9 +78,9 @@ def evaluate_target(frame: pd.DataFrame, target: str) -> pd.DataFrame:
             n_estimators=400, min_samples_leaf=2, max_features=0.8,
             random_state=42, n_jobs=-1
         ),
-        "HistGradientBoosting": HistGradientBoostingRegressor(
-            max_iter=200, learning_rate=0.05, l2_regularization=1.0,
-            random_state=42
+        "ExtraTrees": ExtraTreesRegressor(
+            n_estimators=400, min_samples_leaf=2, max_features=0.8,
+            random_state=42, n_jobs=-1
         ),
     }
     rows = []
@@ -113,6 +111,7 @@ def evaluate_target(frame: pd.DataFrame, target: str) -> pd.DataFrame:
 def main():
     RESULTS.mkdir(parents=True, exist_ok=True)
     data = load_data()
+    data = data.loc[:, ~data.columns.astype(str).str.match(r"^Unnamed:")]
     audit = pd.DataFrame({
         "column": data.columns,
         "dtype": [str(t) for t in data.dtypes],
