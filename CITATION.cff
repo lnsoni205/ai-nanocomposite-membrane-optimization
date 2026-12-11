@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this research code, please cite the archived release once a Zenodo DOI is assigned."
+title: "AI for Nanocomposite Membrane Design and Optimization"
+authors:
+  - family-names: Soni
+    given-names: "Laxmi Narayan"
+    affiliation: "Department of Computer Science and Engineering, AKS University, Satna, India"
+  - family-names: Yadav
+    given-names: Shailendra
+    affiliation: "Department of Chemistry, AKS University, Satna, India"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/lnsoni205/ai-nanocomposite-membrane-optimization"
