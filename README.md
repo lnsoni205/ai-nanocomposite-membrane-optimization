@@ -64,7 +64,7 @@ This dataset represents a different membrane process and task. It will be analys
 
 ## Current status
 
-The repository contains a source-transcribed BNNT salt-rejection/permeance table, a descriptive-analysis script, and a separate FO benchmark script. The BNNT summary is a calculation from the published source table; it is not a new experiment. The scripts have not yet been executed end-to-end in a clean reproducibility environment, and the FO grouped-CV benchmark has not yet been run. No new ML performance results are claimed.
+The repository contains a source-transcribed BNNT salt-rejection/permeance table, a descriptive-analysis script, and a separate FO benchmark script. The BNNT summary is a calculation from the published source table; it is not a new experiment. The BNNT script remains source-transcription-based and still requires an independent comparison against the original Bath CSV before publication. The FO grouped-CV benchmark was executed in GitHub Actions on 11 December 2026 (Python 3.11); its audit and metrics are stored in `results/metrics/`. The FO benchmark is exploratory and does not establish a reliable predictive model.
 
 ## Citation
 
@@ -100,7 +100,7 @@ Run the separate forward-osmosis benchmark (requires internet access to retrieve
 python src/fo_benchmark.py
 ```
 
-When executed, the FO script is intended to write a missingness/schema audit and grouped cross-validation metrics to `results/metrics/`. It groups by the source study's `Reference ID` to reduce optimistic performance caused by mixing records from the same reference across folds. These outputs have not yet been generated or independently checked. Treat this as an external FO benchmark, not as BNNT membrane predictions.
+When executed, the FO script is intended to write a missingness/schema audit and grouped cross-validation metrics to `results/metrics/`. It groups by the source study's `Reference ID` to reduce optimistic performance caused by mixing records from the same reference across folds. The workflow completed successfully and wrote `fo_data_audit.csv`, `fo_dataset_summary.csv`, and `fo_grouped_cv_metrics.csv` under `results/metrics/`. Treat this as an external FO benchmark, not as BNNT membrane predictions.
 
 ## Interpretation caution
 
@@ -114,7 +114,7 @@ The rejection summary reports both the standard deviation between the two source
 
 ## Forward-osmosis source-data audit (computed 11 December 2026)
 
-The public source CSV was retrieved from the cited ChemEngML repository and parsed for this audit. It contains **641 non-empty data rows**, **27 named columns**, **18 distinct Reference ID groups**, **25 distinct membrane-description strings**, and **102 distinct micropollutant names**. The membrane-description count is a count of text labels, not a verified count of physical membrane products.
+The public source CSV was retrieved from the cited ChemEngML repository and parsed for this audit. It contains **641 non-empty data rows**, **27 named columns**, **18 distinct Reference ID groups**, **25 distinct membrane-description strings**, and **103 distinct micropollutant names** in the retrieved CSV snapshot. The 103-name count differs from the 102 reported in an earlier local audit; the current workflow output and committed `fo_dataset_summary.csv` use the directly computed value of 103. The membrane-description count is a count of text labels, not a verified count of physical membrane products.
 
 Target availability in this source extract:
 - Water flux: 467 non-missing rows (27.1% missing).
@@ -129,6 +129,17 @@ Important predictor missingness:
 - Temperature: 13.6%.
 - Membrane contact angle: 11.9%.
 
-The source archive's descriptive metadata and this direct CSV row count may differ; the counts above describe the exact CSV snapshot retrieved for this audit. The raw source CSV is not redistributed in this repository. Full column-level missingness and uniqueness counts are in `results/fo_schema_audit.csv`; row and target counts are in `results/fo_dataset_summary.csv`.
+The source archive's descriptive metadata and this direct CSV row count may differ; the counts above describe the exact CSV snapshot retrieved for this audit. The raw source CSV is not redistributed in this repository. Full column-level missingness and uniqueness counts are in `results/metrics/fo_data_audit.csv`; row and target counts are in `results/metrics/fo_dataset_summary.csv`.
 
 The high missingness in some predictors and targets means target-specific usable sample sizes will differ. Model evaluation must report the actual rows and groups retained for each target and must not silently impute missing target values. The dataset has 18 reference groups, so five-fold grouped CV is the maximum proposed split count here; performance uncertainty will remain substantial.
+
+
+## Executed FO grouped-CV benchmark (11 December 2026)
+
+The GitHub Actions workflow completed successfully using Python 3.11. The target-specific grouped-CV sample sizes were 467 rows across 17 reference groups for water flux, 636 rows across 18 groups for removal rate, and 311 rows across 11 groups for reverse salt flux. Five-fold GroupKFold was used.
+
+The exploratory results do **not** support a claim of strong predictive performance: mean fold R² values were negative for every evaluated model and target. ExtraTrees had the lowest mean MAE among the tested models for each target (water flux 4.00 LMH; removal rate 13.22 percentage points; reverse salt flux 2.25 gMH), but its mean R² remained negative (-0.49, -0.93, and -1.07, respectively). The Ridge model was particularly unstable, with very large errors for removal rate and reverse salt flux. Fold-to-fold standard deviations were substantial.
+
+Accordingly, these outputs are reported as a **negative/limited baseline result**, not as a validated predictive model or optimization engine. The FO dataset is heterogeneous, has only 11–18 usable study groups depending on target, and contains substantial missingness. Further work should examine study-level heterogeneity, target distributions/outliers, feature availability, and external validation before any predictive claim. The FO results must not be transferred to BNNT nanofiltration.
+
+The exact generated outputs are committed under `results/metrics/`. The original GitHub Actions run and artifact are available at: https://github.com/lnsoni205/ai-nanocomposite-membrane-optimization/actions/runs/48713578382
