@@ -1,1 +1,78 @@
-# ai-nanocomposite-membrane-optimization
+# AI for Nanocomposite Membrane Design and Optimization
+
+Reproducible research resources for the chapter:
+
+**Artificial Intelligence and Machine Learning for Predictive Design and Optimization of Functional Nanocomposite Membranes for Sustainable Water Purification**
+
+## Research objectives
+
+This repository is being developed to support transparent, reproducible analysis of membrane-performance data. The planned workflow includes:
+
+1. Dataset provenance, licence, and schema documentation.
+2. Data validation, cleaning, and exploratory data analysis.
+3. Baseline statistical models and machine-learning benchmarks, where the available sample size and data structure justify them.
+4. Evaluation using leakage-aware validation and appropriate regression metrics.
+5. Model interpretation and uncertainty analysis, where supported by the data.
+6. Reproducible figures, tables, and documented computational environments.
+
+## Data sources
+
+### BNNT thin-film nanocomposite nanofiltration dataset
+
+- University of Bath Research Data Archive.
+- DOI: [10.15125/BATH-00686](https://doi.org/10.15125/BATH-00686)
+- Licence: CC BY 4.0 (verify the record and individual file conditions before redistribution).
+- Scope: membrane characterisation and performance measurements associated with boron nitride nanotube (BNNT) thin-film nanocomposite nanofiltration membranes.
+
+The original data will be cited and its licence retained. Do not assume every associated publication figure or supplementary file can be redistributed.
+
+### Forward-osmosis micropollutant dataset (separate benchmark)
+
+- DOI: [10.5281/zenodo.15748192](https://doi.org/10.5281/zenodo.15748192)
+- Scope: forward-osmosis micropollutant experiments.
+
+This dataset represents a different membrane process and task. It will be analysed separately unless a scientifically justified harmonisation protocol is developed. Results from this dataset must not be presented as nanocomposite nanofiltration results.
+
+## Planned repository structure
+
+```text
+.
+├── data/
+│   ├── README.md
+│   ├── raw/              # Do not commit third-party data unless permitted
+│   └── processed/
+├── notebooks/            # EDA and reproducible experiments
+├── src/                  # Reusable analysis and modelling code
+├── results/
+│   ├── tables/
+│   └── metrics/
+├── figures/
+├── environment/
+├── CITATION.cff
+├── LICENSE
+└── README.md
+```
+
+## Reproducibility and reporting policy
+
+- No model scores, plots, or experimental findings are reported until generated from documented code and data.
+- Published literature values are distinguished from results newly calculated in this repository.
+- Train/test leakage will be actively checked. Where repeated measurements, membrane identities, or material families occur, grouped validation will be considered.
+- Small datasets will not be used to justify unnecessarily complex models.
+- All preprocessing, feature selection, hyperparameter tuning, and evaluation decisions will be documented.
+- Dataset-specific limitations and missing metadata will be reported rather than silently imputed.
+
+## Current status
+
+The repository has been initialized. Dataset acquisition, schema inspection, preprocessing, and model experiments are pending. No original model results are claimed at this stage.
+
+## Citation
+
+A version-specific citation and DOI will be added after a public release is archived with Zenodo. Until then, cite the original dataset records listed above when using their data.
+
+## Authors
+
+- Laxmi Narayan Soni — Department of Computer Science and Engineering, AKS University, Satna, Madhya Pradesh, India.
+- Shailendra Yadav — Department of Chemistry, AKS University, Satna, Madhya Pradesh, India.
+
+Author roles and final author metadata will be confirmed based on actual contributions and approval by all authors.
