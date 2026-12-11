@@ -64,7 +64,7 @@ This dataset represents a different membrane process and task. It will be analys
 
 ## Current status
 
-The repository has been initialized. Dataset acquisition, schema inspection, preprocessing, and model experiments are pending. No original model results are claimed at this stage.
+The repository contains a source-transcribed BNNT salt-rejection/permeance table, a descriptive-analysis script, and a separate FO benchmark script. The BNNT summary is a calculation from the published source table; it is not a new experiment. The scripts have not yet been executed end-to-end in a clean reproducibility environment, and the FO grouped-CV benchmark has not yet been run. No new ML performance results are claimed.
 
 ## Citation
 
@@ -100,8 +100,13 @@ Run the separate forward-osmosis benchmark (requires internet access to retrieve
 python src/fo_benchmark.py
 ```
 
-The FO script writes a missingness/schema audit and grouped cross-validation metrics to `results/metrics/`. It groups by the source study's `Reference ID` to reduce optimistic performance caused by mixing records from the same reference across folds. Treat these results as an external FO benchmark, not as BNNT membrane predictions.
+When executed, the FO script is intended to write a missingness/schema audit and grouped cross-validation metrics to `results/metrics/`. It groups by the source study's `Reference ID` to reduce optimistic performance caused by mixing records from the same reference across folds. These outputs have not yet been generated or independently checked. Treat this as an external FO benchmark, not as BNNT membrane predictions.
 
 ## Interpretation caution
 
 The BNNT dataset has only four filler loadings in the core salt/permeance table and repeated measurements at those loadings. The current BNNT script therefore performs descriptive summaries and plots only; it intentionally does not train a machine-learning model on this small table. The FO benchmark is a distinct process and material domain. Its results cannot establish predictive performance for BNNT nanofiltration membranes.
+
+
+## BNNT uncertainty handling
+
+The rejection summary reports both the standard deviation between the two source test series and the mean of the error values supplied in the original Bath CSV. These are different quantities and should not be conflated. The plotted rejection error bars in the current script use between-test SD; the original source-reported errors remain available in the transcribed table and summary CSV.
