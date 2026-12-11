@@ -110,3 +110,25 @@ The BNNT dataset has only four filler loadings in the core salt/permeance table 
 ## BNNT uncertainty handling
 
 The rejection summary reports both the standard deviation between the two source test series and the mean of the error values supplied in the original Bath CSV. These are different quantities and should not be conflated. The plotted rejection error bars in the current script use between-test SD; the original source-reported errors remain available in the transcribed table and summary CSV.
+
+
+## Forward-osmosis source-data audit (computed 11 December 2026)
+
+The public source CSV was retrieved from the cited ChemEngML repository and parsed for this audit. It contains **641 non-empty data rows**, **27 named columns**, **18 distinct Reference ID groups**, **25 distinct membrane-description strings**, and **102 distinct micropollutant names**. The membrane-description count is a count of text labels, not a verified count of physical membrane products.
+
+Target availability in this source extract:
+- Water flux: 467 non-missing rows (27.1% missing).
+- Reverse salt flux: 311 non-missing rows (48.5% missing).
+- Removal rate: 637 non-missing rows (0.6% missing).
+
+Important predictor missingness:
+- Stokes radius/compound size: 63.8%.
+- Membrane zeta potential: 18.9%.
+- FO membrane description: 17.8%.
+- Operating time: 14.0%.
+- Temperature: 13.6%.
+- Membrane contact angle: 11.9%.
+
+The source archive's descriptive metadata and this direct CSV row count may differ; the counts above describe the exact CSV snapshot retrieved for this audit. The raw source CSV is not redistributed in this repository. Full column-level missingness and uniqueness counts are in `results/fo_schema_audit.csv`; row and target counts are in `results/fo_dataset_summary.csv`.
+
+The high missingness in some predictors and targets means target-specific usable sample sizes will differ. Model evaluation must report the actual rows and groups retained for each target and must not silently impute missing target values. The dataset has 18 reference groups, so five-fold grouped CV is the maximum proposed split count here; performance uncertainty will remain substantial.
